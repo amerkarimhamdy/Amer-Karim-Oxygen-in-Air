@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عامر كريم · الأكسجين في الهواء</title>
+<meta name="description" content="الأكسجين في الهواء: النسبة من تغير الحجم، وحجم الأكسجين ومولاته وكتلته، وكتلة الحديد اللي بتشيله.">
+<meta name="author" content="Amer Karim">
+<style>
+  :root { --ink:#3f4548; --dim:#7f878b; --steel:#3f7fa8; --rust:#a8623a; --line:rgba(160,175,185,.32); --glass:rgba(255,255,255,.62); }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; color:var(--ink); line-height:1.75;
+    font-family:"Segoe UI", Tahoma, "Noto Naskh Arabic", system-ui, sans-serif;
+    background:
+      radial-gradient(760px 520px at 88% -8%, #ddebf6 0%, rgba(221,235,246,0) 62%),
+      radial-gradient(680px 520px at 6% 12%, #f8e8dc 0%, rgba(248,232,220,0) 60%),
+      radial-gradient(900px 700px at 50% 108%, #f1f7fa 0%, rgba(241,247,250,0) 65%),
+      linear-gradient(180deg, #fcfdff 0%, #f7f9fb 52%, #fdf8f4 100%);
+    background-attachment:fixed;
+  }
+  header { max-width:900px; margin:0 auto; padding:44px 20px 6px; text-align:center; }
+  h1 { margin:0 0 8px; font-size:26px; font-weight:600; }
+  h1 span { color:var(--steel); }
+  .sub { margin:0 auto; max-width:700px; color:var(--dim); font-size:14.5px; }
+  main { max-width:900px; margin:0 auto; padding:8px 20px 40px; }
+  .card {
+    background:var(--glass); border:1px solid rgba(255,255,255,.9); border-radius:22px;
+    padding:20px 22px; margin:18px 0; box-shadow:0 12px 34px rgba(130,150,165,.13);
+    backdrop-filter:blur(14px) saturate(1.15); -webkit-backdrop-filter:blur(14px) saturate(1.15);
+  }
+  .card h2 { margin:0 0 2px; font-size:18px; font-weight:600; }
+  .formula { margin:0 0 4px; color:var(--rust); font-size:15px; }
+  .card p.hint { margin:0 0 14px; color:var(--dim); font-size:13.5px; }
+  input[type=number] {
+    font-family:"Cascadia Mono", Consolas, "Courier New", monospace; font-size:15px; color:var(--ink);
+    background:rgba(255,255,255,.85); border:1px solid var(--line); border-radius:14px;
+    padding:9px 12px; width:100px; direction:ltr; text-align:left;
+  }
+  input[type=number]:focus { outline:2px solid rgba(63,127,168,.35); outline-offset:1px; }
+  .row { display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; }
+  .field { display:flex; align-items:center; gap:7px; font-size:14px; }
+  .ltr { direction:ltr; unicode-bidi:isolate; font-family:"Cascadia Mono", Consolas, "Courier New", monospace; }
+  .out { display:grid; gap:10px; grid-template-columns:1fr; margin-top:14px; }
+  @media (min-width:680px) { .out.four { grid-template-columns:repeat(4,1fr); } .out.three { grid-template-columns:repeat(3,1fr); } }
+  .cell { background:rgba(255,255,255,.72); border:1px solid var(--line); border-radius:14px; padding:10px 14px; }
+  .cell .k { color:var(--dim); font-size:12.5px; }
+  .cell .v { font-size:16.5px; color:#4a5460; direction:ltr; text-align:left; font-family:"Cascadia Mono", Consolas, "Courier New", monospace; }
+  .cell .v b { color:var(--steel); font-weight:600; }
+  .msg { min-height:20px; font-size:13.5px; margin-top:10px; }
+  .msg.bad { color:#c2517a; }
+  .msg.good { color:#5f8f74; }
+  footer { max-width:900px; margin:0 auto; padding:0 20px 44px; color:var(--dim); font-size:12.5px; text-align:center; }
+  @media (max-width:520px) { h1 { font-size:21px; } .card { padding:16px; border-radius:18px; } input[type=number] { width:84px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>عامر كريم <span>· الأكسجين في الهواء</span></h1>
+  <p class="sub">تجربة تقدير الأكسجين: الهوا بيقل حجمه لما الأكسجين يتشال بالصدأ، والنسبة بتتحسب من الفرق، والحديد اللازم بيتحسب من المعادلة.</p>
+</header>
+
+<main>
+  <section class="card">
+    <h2>١. من تغير الحجم</h2>
+    <p class="formula ltr">O₂ % = (V₁ - V₂) / V₁ × 100</p>
+    <p class="hint">حجم الهوا في الأول وحجمه بعد ما الأكسجين اتشال، بنفس الوحدات.</p>
+    <div class="row">
+      <span class="field"><label for="v1">الحجم الابتدائي (mL)</label><input type="number" id="v1" value="100" step="5"></span>
+      <span class="field"><label for="v2">الحجم النهائي (mL)</label><input type="number" id="v2" value="79" step="5"></span>
+    </div>
+    <div class="out three">
+      <div class="cell"><div class="k">نسبة الأكسجين (%)</div><div class="v" id="pctOut">-</div></div>
+      <div class="cell"><div class="k">حجم الأكسجين (mL)</div><div class="v" id="usedOut">-</div></div>
+      <div class="cell"><div class="k">الحجم الابتدائي (mL)</div><div class="v" id="v1Out">-</div></div>
+    </div>
+    <div class="msg" id="msg1"></div>
+  </section>
+
+  <section class="card">
+    <h2>٢. الأكسجين في حجم هواء</h2>
+    <p class="formula ltr">n = V / 24 , m = n × 32</p>
+    <p class="hint">الحجم بالدسم المكعب (لتر)، والحجم المولي 24 دسم³/مول في ظروف الغرفة.</p>
+    <div class="row">
+      <span class="field"><label for="air">حجم الهوا (dm³)</label><input type="number" id="air" value="100" step="10"></span>
+      <span class="field"><label for="pct">النسبة (%)</label><input type="number" id="pct" value="21" step="1"></span>
+    </div>
+    <div class="out three">
+      <div class="cell"><div class="k">حجم الأكسجين (dm³)</div><div class="v" id="o2Out">-</div></div>
+      <div class="cell"><div class="k">المولات</div><div class="v" id="molOut">-</div></div>
+      <div class="cell"><div class="k">الكتلة (g)</div><div class="v" id="massOut">-</div></div>
+    </div>
+    <div class="msg" id="msg2"></div>
+  </section>
+
+  <section class="card">
+    <h2>٣. الحديد اللازم</h2>
+    <p class="formula ltr">4 Fe + 3 O₂ → 2 Fe₂O₃</p>
+    <p class="hint">كتلة الحديد اللي بتتفاعل مع كل الأكسجين اللي في الحجم ده.</p>
+    <div class="row">
+      <span class="field"><label for="air3">حجم الهوا (dm³)</label><input type="number" id="air3" value="100" step="10"></span>
+      <span class="field"><label for="pct3">النسبة (%)</label><input type="number" id="pct3" value="21" step="1"></span>
+    </div>
+    <div class="out four">
+      <div class="cell"><div class="k">كتلة الحديد (g)</div><div class="v" id="feOut">-</div></div>
+      <div class="cell"><div class="k">مولات الحديد</div><div class="v" id="feMolOut">-</div></div>
+      <div class="cell"><div class="k">مولات الأكسجين</div><div class="v" id="o2MolOut">-</div></div>
+      <div class="cell"><div class="k">كتلة الأكسجين (g)</div><div class="v" id="o2MassOut">-</div></div>
+    </div>
+    <div class="msg" id="msg3"></div>
+  </section>
+</main>
+
+<footer>
+  كل الأرقام من <span class="ltr">lib.js</span>، نفس الملف اللي الاختبارات بتشتغل عليه · مشروع من <b>عامر كريم</b> · <span class="ltr">MIT</span>
+</footer>
+
+<script src="lib.js?v=20261212"></script>
+<script>
+(function () {
+  function $(id) { return document.getElementById(id); }
+  function iso(t) { return '\u2066' + t + '\u2069'; }
+  function fmt(v) {
+    if (v === null || v === undefined) return '—';
+    if (Object.is(v, -0)) v = 0;
+    if (v === 0) return '0';
+    if (Math.abs(v) >= 1e9 || Math.abs(v) < 1e-4) return v.toExponential(3);
+    return String(Number(v.toPrecision(6)));
+  }
+  function clear(ids, msgId, err) {
+    ids.forEach(function (id) { $(id).textContent = '-'; });
+    var n = $(msgId); n.textContent = err.message; n.className = 'msg bad';
+  }
+  function note(msgId, text) { var n = $(msgId); n.textContent = text; n.className = 'msg good'; }
+
+  function run1() {
+    try {
+      var r = AirOxygen.fromVolumeChange(Number($('v1').value), Number($('v2').value));
+      $('pctOut').innerHTML = '<b>' + fmt(r.percent) + '</b>';
+      $('usedOut').textContent = fmt(r.oxygenVolume);
+      $('v1Out').textContent = fmt(r.startVolume);
+      note('msg1', 'الحجم نقص ' + iso(fmt(r.oxygenVolume) + ' mL') + ' من ' + iso(fmt(r.startVolume) + ' mL') + '، يعني نسبة الأكسجين ' + iso(fmt(r.percent) + '%') + '.');
+    } catch (e) { clear(['pctOut', 'usedOut', 'v1Out'], 'msg1', e); }
+  }
+
+  function run2() {
+    try {
+      var r = AirOxygen.oxygenIn(Number($('air').value), Number($('pct').value));
+      $('o2Out').innerHTML = '<b>' + fmt(r.oxygenVolume) + '</b>';
+      $('molOut').textContent = fmt(r.moles);
+      $('massOut').textContent = fmt(r.mass);
+      note('msg2', 'في ' + iso(fmt(r.airVolume) + ' dm³') + ' هوا فيه ' + iso(fmt(r.oxygenVolume) + ' dm³') + ' أكسجين، أي ' + iso(fmt(r.moles) + ' mol') + ' وكتلته ' + iso(fmt(r.mass) + ' g') + '.');
+    } catch (e) { clear(['o2Out', 'molOut', 'massOut'], 'msg2', e); }
+  }
+
+  function run3() {
+    try {
+      var r = AirOxygen.ironFor(Number($('air3').value), Number($('pct3').value));
+      $('feOut').innerHTML = '<b>' + fmt(r.massIron) + '</b>';
+      $('feMolOut').textContent = fmt(r.molesIron);
+      $('o2MolOut').textContent = fmt(r.molesOxygen);
+      $('o2MassOut').textContent = fmt(r.massOxygen);
+      note('msg3', 'عشان تشيل ' + iso(fmt(r.molesOxygen) + ' mol') + ' أكسجين محتاج ' + iso(fmt(r.molesIron) + ' mol') + ' حديد، أي ' + iso(fmt(r.massIron) + ' g') + '.');
+    } catch (e) { clear(['feOut', 'feMolOut', 'o2MolOut', 'o2MassOut'], 'msg3', e); }
+  }
+
+  function all() { run1(); run2(); run3(); }
+  ['v1', 'v2', 'air', 'pct', 'air3', 'pct3'].forEach(function (id) { $(id).addEventListener('input', all); });
+  all();
+})();
+</script>
+</body>
+</html>
