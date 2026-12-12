@@ -1,0 +1,10 @@
+{
+  "name": "amer-karim-oxygen-in-air",
+  "version": "1.0.0",
+  "description": "Oxygen in air in Arabic: the percentage from a volume change, the iron that removes a known volume of oxygen, and the mass of that oxygen",
+  "main": "lib.js",
+  "scripts": { "test": "node --test" },
+  "keywords": ["chemistry", "oxygen", "air", "practical", "rusting", "arabic", "thanawiya"],
+  "author": "Amer Karim",
+  "license": "MIT"
+}
